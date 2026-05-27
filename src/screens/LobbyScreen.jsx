@@ -129,7 +129,9 @@ export default function LobbyScreen({ roomId, onNavigate }) {
               const canEdit = isOwnerLike && (isMe || !p.role?.startsWith('owner'))
               const options = isMe && isOwnerLike
                 ? ROLE_OPTIONS['owner']
-                : ROLE_OPTIONS[baseRole] ?? ['participant', 'spectator']
+                : isOwnerLike
+                  ? ROLE_OPTIONS['moderator']
+                  : ROLE_OPTIONS[baseRole] ?? ['participant', 'spectator']
 
               return (
                 <div key={p.id} className="flex items-center justify-between group">
